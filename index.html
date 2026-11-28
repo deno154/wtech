@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="LunchDay — доставка вкусных и свежих бизнес-ланчей по Москве. Выбирайте любимые блюда и заказывайте обед в офис.">
+
+    <title>LunchDay — доставка бизнес-ланчей в Москве</title>
+
+    <!-- Подключение Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Подключение таблицы стилей -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">LunchDay<span>.</span></a>
+
+            <nav class="navigation" aria-label="Главная навигация">
+                <ul class="navigation-list">
+                    <li><a href="#about">О компании</a></li>
+                    <li><a href="#advantages">Преимущества</a></li>
+                    <li><a href="#popular">Наше меню</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+        </div>
+
+        <div class="header-content container">
+            <div class="header-text">
+                <p class="header-label">Вкусные обеды каждый день</p>
+
+                <h1>Бизнес-ланчи с доставкой по Москве</h1>
+
+                <p>
+                    Свежие блюда, сбалансированное меню и быстрая доставка
+                    прямо к вашему рабочему месту.
+                </p>
+
+                <a href="#popular" class="button">Посмотреть меню</a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Основное содержимое страницы -->
+    <main class="container">
+
+        <!-- Информация о компании -->
+        <section class="section about-section" id="about">
+
+            <div class="about-text">
+                <p class="section-label">Немного о нас</p>
+
+                <h2>Обеды, которые делают день лучше</h2>
+
+                <p>
+                    LunchDay — это сервис доставки вкусных и полезных
+                    бизнес-ланчей для жителей и работников Москвы.
+                    Мы готовим из свежих продуктов и каждый день предлагаем
+                    разнообразные блюда на любой вкус.
+                </p>
+
+                <p>
+                    Наша цель — сделать ваши рабочие обеды удобными,
+                    сытными и доступными. Вам больше не нужно тратить
+                    время на поиски кафе: мы привезём полноценный обед
+                    прямо в офис.
+                </p>
+            </div>
+
+            <div class="about-image">
+                <img src="images/lunch-illustration.svg" alt="Свежий бизнес-ланч с овощами, рисом и курицей" width="800"
+                    height="620">
+            </div>
+
+        </section>
+
+        <!-- Преимущества компании -->
+        <section class="section advantages-section" id="advantages">
+
+            <p class="section-label">Почему выбирают нас</p>
+
+            <h2>Наши преимущества</h2>
+
+            <div class="advantages-grid">
+
+                <article class="advantage-card">
+                    <div class="advantage-icon">🥗</div>
+                    <h3>Свежие продукты</h3>
+                    <p>
+                        Используем качественные продукты и готовим блюда
+                        непосредственно перед доставкой.
+                    </p>
+                </article>
+
+                <article class="advantage-card">
+                    <div class="advantage-icon">🚀</div>
+                    <h3>Быстрая доставка</h3>
+                    <p>
+                        Доставляем обеды по Москве, чтобы вы могли
+                        вовремя насладиться своим обедом.
+                    </p>
+                </article>
+
+                <article class="advantage-card">
+                    <div class="advantage-icon">💰</div>
+                    <h3>Доступные цены</h3>
+                    <p>
+                        Предлагаем вкусные и полноценные бизнес-ланчи
+                        по разумной стоимости.
+                    </p>
+                </article>
+
+                <article class="advantage-card">
+                    <div class="advantage-icon">🍱</div>
+                    <h3>Разнообразное меню</h3>
+                    <p>
+                        Каждый день можно выбирать разные блюда,
+                        сочетая их по своему вкусу.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Популярные блюда -->
+        <section class="section popular-section" id="popular">
+
+            <p class="section-label">Попробуйте наше меню</p>
+
+            <h2>Популярные блюда</h2>
+
+            <p class="section-description">
+                Подборка блюд, которые особенно нравятся нашим клиентам.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+
+                    <caption>Наши популярные блюда и цены</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">№</th>
+                            <th scope="col">Название блюда</th>
+                            <th scope="col">Состав</th>
+                            <th scope="col">Вес</th>
+                            <th scope="col">Цена</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Курица с рисом</td>
+                            <td>Куриное филе, рис, овощи</td>
+                            <td>350 г</td>
+                            <td>320 ₽</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Паста Карбонара</td>
+                            <td>Паста, бекон, сливочный соус</td>
+                            <td>300 г</td>
+                            <td>350 ₽</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Овощной салат</td>
+                            <td>Томаты, огурцы, зелень, сыр</td>
+                            <td>200 г</td>
+                            <td>220 ₽</td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>Котлета с пюре</td>
+                            <td>Куриная котлета, картофельное пюре</td>
+                            <td>350 г</td>
+                            <td>310 ₽</td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td>Суп с фрикадельками</td>
+                            <td>Овощной бульон, фрикадельки, зелень</td>
+                            <td>300 г</td>
+                            <td>250 ₽</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта с контактами -->
+    <footer class="footer" id="contacts">
+
+        <div class="container footer-container">
+
+            <div class="footer-info">
+                <a href="index.html" class="footer-logo">LunchDay<span>.</span></a>
+
+                <p>
+                    Доставка вкусных бизнес-ланчей
+                    по Москве каждый день.
+                </p>
+            </div>
+
+            <div class="footer-contacts">
+                <h2>Контакты</h2>
+
+                <p>
+                    Телефон:
+                    <a href="tel:+74950000000">+7 (495) 000-00-00</a>
+                </p>
+
+                <p>
+                    Электронная почта:
+                    <a href="mailto:hello@example.com">hello@example.com</a>
+                </p>
+
+                <p>Москва, Россия</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 LunchDay. Все права защищены.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
