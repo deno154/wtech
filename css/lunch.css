@@ -29,19 +29,14 @@
 
 .dish-grid {
     display: grid;
-
-    /* Три одинаковые колонки */
     grid-template-columns: repeat(3, 1fr);
-
-    /* Расстояние между карточками */
     gap: 10px;
-
     align-items: stretch;
 }
 
 
 /* ==============================
-   Карточка отдельного блюда
+   Карточка блюда
    ============================== */
 
 .dish-card {
@@ -50,27 +45,17 @@
 
     background-color: #ffffff;
 
-    /* Внутренние отступы */
     padding: 30px 40px;
 
-    /* Скругление углов */
     border-radius: 35px;
-
-    /* Прозрачная граница заранее резервирует 2px */
     border: 2px solid transparent;
 
     cursor: pointer;
 
-    /* Тень карточки */
     filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
 
     transition: border-color 0.3s ease;
 }
-
-
-/* ==============================
-   Эффект при наведении на карточку
-   ============================== */
 
 .dish-card:hover {
     border: 2px solid tomato;
@@ -92,13 +77,12 @@
 
 
 /* ==============================
-   Цена блюда
+   Цена
    ============================== */
 
 .dish-price {
     font-size: 25px;
     font-weight: 800;
-
     color: #292929;
 
     margin-top: 18px;
@@ -113,48 +97,38 @@
 .dish-name {
     font-size: 20px;
     font-weight: 700;
-
     color: #292929;
 
     margin-bottom: 8px;
 
-    /* 
-       Резервируем место для двух строк.
-       Flex-grow помогает выравнивать элементы
-       нижней части карточек.
-    */
     min-height: 2.7em;
     flex-grow: 1;
 }
 
 
 /* ==============================
-   Вес или объем блюда
+   Вес или объем
    ============================== */
 
 .dish-weight {
     color: #888888;
     font-size: 16px;
-
     margin-bottom: 15px;
 }
 
 
 /* ==============================
-   Кнопка "Добавить"
+   Кнопка добавления
    ============================== */
 
 .dish-card button {
     background-color: #f1eee9;
-
     color: #292929;
 
     border: none;
 
-    /* Обязательный отступ сверху */
     margin-top: 10px;
 
-    /* Внутренние отступы */
     padding: 10px 30px;
 
     border-radius: 10px;
@@ -170,8 +144,6 @@
         color 0.3s ease;
 }
 
-/* Контекстный селектор: кнопка меняется
-   при наведении именно на карточку */
 .dish-card:hover button {
     background-color: tomato;
     color: #ffffff;
@@ -179,42 +151,327 @@
 
 
 /* ==============================
-   Адаптация: ширина до 800px
+   Форма заказа
+   ============================== */
+
+.order-section {
+    margin-top: 40px;
+    margin-bottom: 70px;
+    padding-top: 35px;
+}
+
+
+/* Заголовок формы */
+
+.order-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.order-heading h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.order-heading>p:last-child {
+    color: #777777;
+    font-size: 17px;
+}
+
+
+/* Общий блок формы */
+
+.order-form {
+    background-color: #ffffff;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+}
+
+
+/* Две колонки формы */
+
+.form-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+
+/* Блоки с информацией */
+
+.form-block {
+    background-color: #f7f7f7;
+
+    padding: 28px;
+
+    border-radius: 15px;
+
+    border: 1px solid #e5e5e5;
+}
+
+.form-block h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: #292929;
+}
+
+
+/* Поля формы */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #292929;
+}
+
+
+/* Общие стили input, select и textarea */
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    min-height: 48px;
+
+    border: 1px solid #cccccc;
+    border-radius: 9px;
+
+    background-color: #ffffff;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: #292929;
+
+    outline: none;
+
+    transition: border-color 0.3s ease;
+}
+
+
+/* Изменение границы при фокусе */
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: tomato;
+}
+
+
+/* Многострочное поле */
+
+.form-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+
+/* ==============================
+   Чекбокс
+   ============================== */
+
+.checkbox-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.checkbox-field input {
+    width: 18px;
+    height: 18px;
+
+    margin-top: 4px;
+
+    flex-shrink: 0;
+
+    accent-color: tomato;
+    cursor: pointer;
+}
+
+.checkbox-field label {
+    font-size: 14px;
+    color: #555555;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   Переключатель времени доставки
+   ============================== */
+
+.radio-fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 22px;
+}
+
+.radio-fieldset legend {
+    font-size: 16px;
+    font-weight: 700;
+    color: #292929;
+    margin-bottom: 12px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 10px;
+}
+
+.radio-option input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: tomato;
+    cursor: pointer;
+}
+
+.radio-option label {
+    font-size: 15px;
+    color: #555555;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   Кнопки формы
+   ============================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.form-actions button {
+    padding: 13px 30px;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* Кнопка сброса */
+
+.reset-button {
+    background-color: #e8e8e8;
+    color: #292929;
+}
+
+.reset-button:hover {
+    background-color: #d5d5d5;
+}
+
+
+/* Кнопка отправки */
+
+.submit-button {
+    background-color: tomato;
+    color: #ffffff;
+}
+
+.submit-button:hover {
+    background-color: #e44f35;
+}
+
+
+/* ==============================
+   Адаптация: до 800px
    ============================== */
 
 @media (max-width: 800px) {
 
-    /* Две колонки вместо трех */
     .dish-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Форма становится одноколоночной */
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form {
+        padding: 25px;
     }
 
 }
 
 
 /* ==============================
-   Адаптация: ширина до 600px
+   Адаптация: до 600px
    ============================== */
 
 @media (max-width: 600px) {
 
-    /* Одна колонка */
     .dish-grid {
         grid-template-columns: 1fr;
     }
 
-    /* Заголовок категории по центру */
     .menu-section h2 {
         text-align: center;
     }
 
-    /* Карточки не должны быть слишком узкими */
     .dish-card {
         padding: 30px 35px;
     }
 
     .dish-card img {
         height: 220px;
+    }
+
+    .order-heading h2 {
+        font-size: 27px;
+    }
+
+    .order-form {
+        padding: 15px;
+    }
+
+    .form-block {
+        padding: 20px;
+    }
+
+    .form-block h3 {
+        font-size: 21px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
     }
 
 }
