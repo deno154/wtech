@@ -1,5 +1,5 @@
 /* ==============================
-   Общие настройки страницы
+   Общие настройки
    ============================== */
 
 * {
@@ -16,15 +16,24 @@ html {
 body {
     font-family: 'Nunito Sans', sans-serif;
     font-size: 16px;
-    color: #26352d;
-    background-color: #f7f9f6;
+    color: #292929;
+    background-color: #f7f7f7;
     line-height: 1.6;
+
+    /* Футер прижимается к низу экрана */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .container {
     width: 90%;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+main {
+    flex: 1;
 }
 
 a {
@@ -36,13 +45,12 @@ a {
 }
 
 a:hover {
-    color: #e8ad56;
+    color: tomato;
 }
 
 img {
-    width: 100%;
-    height: auto;
     display: block;
+    max-width: 100%;
 }
 
 h1,
@@ -53,7 +61,6 @@ h3 {
 
 h2 {
     font-size: 32px;
-    color: #243d2d;
     margin-bottom: 20px;
 }
 
@@ -67,9 +74,9 @@ p {
    ============================== */
 
 .header {
-    background-color: #183c2b;
+    background-color: #222222;
     color: #ffffff;
-    padding: 25px 0 75px;
+    padding: 25px 0 65px;
 }
 
 .header-container {
@@ -87,22 +94,28 @@ p {
 }
 
 .logo span {
-    color: #e8ad56;
+    color: tomato;
 }
 
 .logo:hover {
     color: #ffffff;
 }
 
+
+/* ==============================
+   Навигационное меню
+   ============================== */
+
 .navigation {
-    padding: 10px 0;
     margin: 0;
+    padding: 10px 0;
 }
 
 .navigation-list {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
     list-style: none;
 }
 
@@ -112,13 +125,23 @@ p {
 }
 
 .navigation-list a:hover {
-    color: #e8ad56;
+    color: tomato;
 }
 
+/* Выделение активной страницы */
+#active {
+    color: tomato;
+}
+
+
+/* ==============================
+   Заголовок главной страницы
+   ============================== */
+
 .header-content {
-    margin-top: 80px;
     display: flex;
     align-items: center;
+    margin-top: 75px;
 }
 
 .header-text {
@@ -126,7 +149,7 @@ p {
 }
 
 .header-label {
-    color: #e8ad56;
+    color: tomato;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -137,26 +160,26 @@ p {
 .header-text h1 {
     font-size: 52px;
     font-weight: 800;
-    margin-bottom: 25px;
     color: #ffffff;
+    margin-bottom: 25px;
 }
 
 .header-text>p:not(.header-label) {
     font-size: 19px;
-    color: #d7e3da;
+    color: #dddddd;
     max-width: 600px;
     margin-bottom: 35px;
 }
 
 
 /* ==============================
-   Кнопка
+   Кнопка главной страницы
    ============================== */
 
 .button {
     display: inline-block;
-    background-color: #e8ad56;
-    color: #243d2d;
+    background-color: tomato;
+    color: #ffffff;
     padding: 14px 30px;
     border-radius: 8px;
     font-weight: 800;
@@ -165,13 +188,13 @@ p {
 }
 
 .button:hover {
-    background-color: #f4c77e;
-    color: #243d2d;
+    background-color: #e44f35;
+    color: #ffffff;
 }
 
 
 /* ==============================
-   Общие стили секций
+   Основное содержимое
    ============================== */
 
 .section {
@@ -180,7 +203,7 @@ p {
 }
 
 .section-label {
-    color: #b17c35;
+    color: tomato;
     font-size: 14px;
     font-weight: 800;
     text-transform: uppercase;
@@ -189,14 +212,14 @@ p {
 }
 
 .section-description {
-    color: #69756e;
+    color: #777777;
     font-size: 17px;
     margin-bottom: 30px;
 }
 
 
 /* ==============================
-   Секция "О компании"
+   О компании
    ============================== */
 
 .about-section {
@@ -211,7 +234,7 @@ p {
 }
 
 .about-text p:not(.section-label) {
-    color: #68756c;
+    color: #666666;
     font-size: 17px;
 }
 
@@ -229,7 +252,7 @@ p {
 
 
 /* ==============================
-   Секция "Преимущества"
+   Преимущества
    ============================== */
 
 .advantages-section {
@@ -241,13 +264,14 @@ p {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-top: 35px;
+    list-style: none;
 }
 
 .advantage-card {
     background-color: #ffffff;
     padding: 30px 20px;
     border-radius: 14px;
-    box-shadow: 0 5px 20px rgba(34, 65, 45, 0.06);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
     transition: transform 0.3s ease;
 }
 
@@ -263,18 +287,18 @@ p {
 .advantage-card h3 {
     font-size: 19px;
     margin-bottom: 12px;
-    color: #263d2e;
+    color: #292929;
 }
 
 .advantage-card p {
-    color: #778078;
+    color: #777777;
     font-size: 15px;
     margin-bottom: 0;
 }
 
 
 /* ==============================
-   Секция "Популярные блюда"
+   Таблица популярных блюд
    ============================== */
 
 .popular-section {
@@ -286,7 +310,7 @@ p {
     overflow-x: auto;
     margin-top: 30px;
     border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(34, 65, 45, 0.06);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
 }
 
 table {
@@ -301,7 +325,7 @@ caption {
     padding: 15px;
     font-size: 17px;
     font-weight: 700;
-    color: #263d2e;
+    color: #292929;
     background-color: #ffffff;
     text-align: left;
 }
@@ -309,26 +333,26 @@ caption {
 th,
 td {
     padding: 17px 20px;
-    border: 1px solid #e3e9e3;
+    border: 1px solid #dddddd;
     text-align: left;
+    font-size: 16px;
 }
 
 th {
-    background-color: #244a32;
+    background-color: #292929;
     color: #ffffff;
-    font-size: 15px;
 }
 
 td {
-    color: #59665d;
+    color: #555555;
 }
 
 tbody tr:nth-child(even) {
-    background-color: #f3f7f2;
+    background-color: #f2f2f2;
 }
 
 tbody tr:hover {
-    background-color: #edf4e9;
+    background-color: #eeeeee;
 }
 
 
@@ -350,6 +374,10 @@ tbody tr:hover {
     padding-bottom: 40px;
 }
 
+.footer-info {
+    max-width: 400px;
+}
+
 .footer-logo {
     display: inline-block;
     font-size: 28px;
@@ -359,15 +387,11 @@ tbody tr:hover {
 }
 
 .footer-logo span {
-    color: #e8ad56;
-}
-
-.footer-info {
-    max-width: 400px;
+    color: tomato;
 }
 
 .footer-info p {
-    color: #c0c0c0;
+    color: #cccccc;
 }
 
 .footer-contacts h2 {
@@ -377,7 +401,7 @@ tbody tr:hover {
 }
 
 .footer-contacts p {
-    color: #c0c0c0;
+    color: #cccccc;
 }
 
 .footer-contacts a {
@@ -385,7 +409,7 @@ tbody tr:hover {
 }
 
 .footer-contacts a:hover {
-    color: #e8ad56;
+    color: tomato;
 }
 
 .footer-bottom {
@@ -402,81 +426,103 @@ tbody tr:hover {
 
 
 /* ==============================
-   Адаптация для планшетов
+   Адаптивность: ширина до 800px
    ============================== */
 
-@media (max-width: 900px) {
+@media (max-width: 800px) {
+
+    /* Навигация распределяется по ширине */
+    .header-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .navigation {
+        width: 100%;
+    }
 
     .navigation-list {
-        gap: 15px;
+        width: 100%;
+        justify-content: space-between;
     }
 
-    .navigation-list a {
-        font-size: 14px;
-    }
-
-    .header-text h1 {
-        font-size: 42px;
-    }
-
+    /* Изображение становится шириной 500px */
     .about-section {
-        gap: 30px;
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        max-width: 500px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .about-image img {
+        width: 500px;
+        max-width: 100%;
+        margin: 0 auto;
     }
 
     .advantages-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
 }
 
 
 /* ==============================
-   Адаптация для смартфонов
+   Адаптивность: ширина до 600px
    ============================== */
 
 @media (max-width: 600px) {
 
-    .header {
-        padding: 20px 0 50px;
-    }
-
-    .header-container {
-        flex-direction: column;
-        gap: 20px;
-    }
-
+    /* Вертикальная навигация */
     .navigation-list {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px 20px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navigation-list a {
+        font-size: 20px;
     }
 
     .header-content {
-        margin-top: 50px;
+        margin-top: 45px;
+        justify-content: center;
+    }
+
+    /* Главный заголовок по центру */
+    .header-text {
+        width: 100%;
+        text-align: center;
     }
 
     .header-text h1 {
         font-size: 34px;
+        text-align: center;
     }
 
     .header-text>p:not(.header-label) {
         font-size: 16px;
     }
 
-    .section {
-        margin: 45px 0;
-        padding: 20px 0;
+    .about-image {
+        max-width: 100%;
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 280px;
     }
 
     h2 {
         font-size: 27px;
     }
 
-    .about-section {
-        grid-template-columns: 1fr;
-    }
-
-    .about-image img {
-        height: 280px;
+    .section {
+        margin: 45px 0;
+        padding: 20px 0;
     }
 
     .advantages-grid {
@@ -490,6 +536,45 @@ tbody tr:hover {
 
     .footer {
         margin-top: 50px;
+    }
+
+    /* Уменьшаем шрифт таблицы на 2px */
+    th,
+    td {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ==============================
+   Адаптивность: ширина до 400px
+   ============================== */
+
+@media (max-width: 400px) {
+
+    /* Убираем горизонтальную прокрутку таблицы */
+    .table-wrapper {
+        overflow-x: visible;
+    }
+
+    table {
+        min-width: 0;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    /* Еще уменьшаем размер текста таблицы */
+    th,
+    td {
+        font-size: 12px;
+        padding: 5px 3px;
+        overflow-wrap: anywhere;
+    }
+
+    caption {
+        font-size: 13px;
+        padding: 8px;
     }
 
 }

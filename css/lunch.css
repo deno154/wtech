@@ -1,0 +1,220 @@
+/* ==============================
+   Основное содержимое страницы
+   ============================== */
+
+.lunch-main {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+
+/* ==============================
+   Категории меню
+   ============================== */
+
+.menu-section {
+    margin-bottom: 65px;
+}
+
+.menu-section h2 {
+    color: #292929;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+
+/* ==============================
+   Сетка блюд
+   ============================== */
+
+.dish-grid {
+    display: grid;
+
+    /* Три одинаковые колонки */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* Расстояние между карточками */
+    gap: 10px;
+
+    align-items: stretch;
+}
+
+
+/* ==============================
+   Карточка отдельного блюда
+   ============================== */
+
+.dish-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: #ffffff;
+
+    /* Внутренние отступы */
+    padding: 30px 40px;
+
+    /* Скругление углов */
+    border-radius: 35px;
+
+    /* Прозрачная граница заранее резервирует 2px */
+    border: 2px solid transparent;
+
+    cursor: pointer;
+
+    /* Тень карточки */
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+
+    transition: border-color 0.3s ease;
+}
+
+
+/* ==============================
+   Эффект при наведении на карточку
+   ============================== */
+
+.dish-card:hover {
+    border: 2px solid tomato;
+}
+
+
+/* ==============================
+   Изображение блюда
+   ============================== */
+
+.dish-card img {
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    border-radius: 35px;
+}
+
+
+/* ==============================
+   Цена блюда
+   ============================== */
+
+.dish-price {
+    font-size: 25px;
+    font-weight: 800;
+
+    color: #292929;
+
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+
+/* ==============================
+   Название блюда
+   ============================== */
+
+.dish-name {
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #292929;
+
+    margin-bottom: 8px;
+
+    /* 
+       Резервируем место для двух строк.
+       Flex-grow помогает выравнивать элементы
+       нижней части карточек.
+    */
+    min-height: 2.7em;
+    flex-grow: 1;
+}
+
+
+/* ==============================
+   Вес или объем блюда
+   ============================== */
+
+.dish-weight {
+    color: #888888;
+    font-size: 16px;
+
+    margin-bottom: 15px;
+}
+
+
+/* ==============================
+   Кнопка "Добавить"
+   ============================== */
+
+.dish-card button {
+    background-color: #f1eee9;
+
+    color: #292929;
+
+    border: none;
+
+    /* Обязательный отступ сверху */
+    margin-top: 10px;
+
+    /* Внутренние отступы */
+    padding: 10px 30px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* Контекстный селектор: кнопка меняется
+   при наведении именно на карточку */
+.dish-card:hover button {
+    background-color: tomato;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   Адаптация: ширина до 800px
+   ============================== */
+
+@media (max-width: 800px) {
+
+    /* Две колонки вместо трех */
+    .dish-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* ==============================
+   Адаптация: ширина до 600px
+   ============================== */
+
+@media (max-width: 600px) {
+
+    /* Одна колонка */
+    .dish-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Заголовок категории по центру */
+    .menu-section h2 {
+        text-align: center;
+    }
+
+    /* Карточки не должны быть слишком узкими */
+    .dish-card {
+        padding: 30px 35px;
+    }
+
+    .dish-card img {
+        height: 220px;
+    }
+
+}
