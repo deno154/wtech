@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Соберите бизнес-ланч и оформите доставку от LunchDay.">
+    <meta name="description" content="Соберите бизнес-ланч из супов, главных блюд, салатов, напитков и десертов.">
 
     <title>Собрать ланч — LunchDay</title>
 
@@ -15,15 +15,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- CSS -->
+    <!-- Стили -->
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/lunch.css">
-
-    <!-- JavaScript. Порядок подключения важен -->
-    <script src="./js/dishes.js" defer></script>
-    <script src="./js/render-dishes.js" defer></script>
-    <script src="./js/order.js" defer></script>
-
 </head>
 
 <body>
@@ -40,21 +34,13 @@
             <nav class="navigation" aria-label="Главная навигация">
 
                 <ul class="navigation-list">
-
                     <li><a href="index.html">Главная</a></li>
-
                     <li><a href="index.html#about">О компании</a></li>
-
                     <li><a href="index.html#advantages">Преимущества</a></li>
-
                     <li><a href="#soups">Наше меню</a></li>
-
                     <li><a href="lunch.html" id="active">Собрать ланч</a></li>
-
                     <li><a href="#order">Оформить заказ</a></li>
-
                     <li><a href="#contacts">Контакты</a></li>
-
                 </ul>
 
             </nav>
@@ -65,14 +51,13 @@
 
             <div class="header-text">
 
-                <p class="header-label">
-                    Выбирайте любимые блюда
-                </p>
+                <p class="header-label">Выбирайте любимые блюда</p>
 
                 <h1>Собрать ланч</h1>
 
                 <p>
-                    Составьте свой обед из свежих и вкусных блюд.
+                    Выберите блюда, настройте меню фильтрами
+                    и составьте свой идеальный обед.
                 </p>
 
             </div>
@@ -88,9 +73,24 @@
         <!-- Супы -->
         <section class="menu-section" id="soups">
 
-            <h2>Супы</h2>
+            <h2>Выберите суп</h2>
 
-            <!-- Карточки создаются JavaScript -->
+            <div class="filters">
+
+                <button type="button" class="filter-button" data-kind="fish">
+                    Рыбный
+                </button>
+
+                <button type="button" class="filter-button" data-kind="meat">
+                    Мясной
+                </button>
+
+                <button type="button" class="filter-button" data-kind="veg">
+                    Вегетарианский
+                </button>
+
+            </div>
+
             <div class="dish-grid"></div>
 
         </section>
@@ -99,9 +99,50 @@
         <!-- Главные блюда -->
         <section class="menu-section" id="main-dishes">
 
-            <h2>Главные блюда</h2>
+            <h2>Выберите главное блюдо</h2>
 
-            <!-- Карточки создаются JavaScript -->
+            <div class="filters">
+
+                <button type="button" class="filter-button" data-kind="fish">
+                    Рыбное
+                </button>
+
+                <button type="button" class="filter-button" data-kind="meat">
+                    Мясное
+                </button>
+
+                <button type="button" class="filter-button" data-kind="veg">
+                    Вегетарианское
+                </button>
+
+            </div>
+
+            <div class="dish-grid"></div>
+
+        </section>
+
+
+        <!-- Салаты и стартеры -->
+        <section class="menu-section" id="salads">
+
+            <h2>Выберите салат или стартер</h2>
+
+            <div class="filters">
+
+                <button type="button" class="filter-button" data-kind="fish">
+                    Рыбный
+                </button>
+
+                <button type="button" class="filter-button" data-kind="meat">
+                    Мясной
+                </button>
+
+                <button type="button" class="filter-button" data-kind="veg">
+                    Вегетарианский
+                </button>
+
+            </div>
+
             <div class="dish-grid"></div>
 
         </section>
@@ -110,9 +151,46 @@
         <!-- Напитки -->
         <section class="menu-section" id="drinks">
 
-            <h2>Напитки</h2>
+            <h2>Выберите напиток</h2>
 
-            <!-- Карточки создаются JavaScript -->
+            <div class="filters">
+
+                <button type="button" class="filter-button" data-kind="cold">
+                    Холодный
+                </button>
+
+                <button type="button" class="filter-button" data-kind="hot">
+                    Горячий
+                </button>
+
+            </div>
+
+            <div class="dish-grid"></div>
+
+        </section>
+
+
+        <!-- Десерты -->
+        <section class="menu-section" id="desserts">
+
+            <h2>Выберите десерт</h2>
+
+            <div class="filters">
+
+                <button type="button" class="filter-button" data-kind="small">
+                    Маленькая порция
+                </button>
+
+                <button type="button" class="filter-button" data-kind="medium">
+                    Средняя порция
+                </button>
+
+                <button type="button" class="filter-button" data-kind="large">
+                    Большая порция
+                </button>
+
+            </div>
+
             <div class="dish-grid"></div>
 
         </section>
@@ -120,7 +198,7 @@
     </main>
 
 
-    <!-- Форма оформления заказа -->
+    <!-- Форма заказа -->
     <section class="order-section container" id="order">
 
         <div class="order-heading">
@@ -130,101 +208,75 @@
             <h2>Оформить заказ</h2>
 
             <p>
-                Выберите блюда и заполните данные для доставки.
+                Проверьте выбранные блюда и заполните данные для доставки.
             </p>
 
         </div>
-
 
         <form class="order-form" action="https://httpbin.org/post" method="POST">
 
             <div class="form-columns">
 
-
-                <!-- Блок выбранного заказа -->
+                <!-- Ваш заказ -->
                 <div class="form-block order-summary">
 
                     <h3>Ваш заказ</h3>
 
-                    <!-- Показывается до выбора первого блюда -->
                     <p class="empty-order" id="empty-order">
                         Ничего не выбрано
                     </p>
 
-
-                    <!-- Список выбранных блюд -->
                     <div class="selected-order-list" id="selected-order-list" hidden>
 
-
-                        <!-- Суп -->
                         <div class="selected-order-item">
-
                             <h4>Супы</h4>
-
-                            <p id="selected-soup">
-                                Блюдо не выбрано
-                            </p>
-
+                            <p id="selected-soup">Блюдо не выбрано</p>
                         </div>
 
-
-                        <!-- Главное блюдо -->
                         <div class="selected-order-item">
-
                             <h4>Главные блюда</h4>
-
-                            <p id="selected-main">
-                                Блюдо не выбрано
-                            </p>
-
+                            <p id="selected-main">Блюдо не выбрано</p>
                         </div>
 
-
-                        <!-- Напиток -->
                         <div class="selected-order-item">
-
-                            <h4>Напитки</h4>
-
-                            <p id="selected-drink">
-                                Напиток не выбран
-                            </p>
-
+                            <h4>Салаты и стартеры</h4>
+                            <p id="selected-salad">Блюдо не выбрано</p>
                         </div>
 
+                        <div class="selected-order-item">
+                            <h4>Напитки</h4>
+                            <p id="selected-drink">Напиток не выбран</p>
+                        </div>
 
-                        <!-- Итоговая стоимость -->
+                        <div class="selected-order-item">
+                            <h4>Десерты</h4>
+                            <p id="selected-dessert">Десерт не выбран</p>
+                        </div>
+
                         <div class="order-total" id="order-total-block" hidden>
 
                             <span>Стоимость заказа:</span>
-
                             <strong id="order-total">0 ₽</strong>
 
                         </div>
 
                     </div>
 
-
-                    <!-- Сообщение об ошибке выбора блюд -->
                     <p class="order-validation" id="order-validation" role="alert" hidden>
                     </p>
 
-
-                    <!-- Скрытые поля для отправки заказа -->
+                    <!-- Значения выбранных блюд для HTTPBin -->
                     <input type="hidden" name="soup" id="selected-soup-value">
-
                     <input type="hidden" name="main_dish" id="selected-main-value">
-
+                    <input type="hidden" name="salad" id="selected-salad-value">
                     <input type="hidden" name="drink" id="selected-drink-value">
-
-                    <input type="hidden" name="order_total" id="selected-total-value" value="">
-
+                    <input type="hidden" name="dessert" id="selected-dessert-value">
+                    <input type="hidden" name="order_total" id="selected-total-value">
 
                     <!-- Комментарий -->
                     <div class="form-field comment-field">
 
-                        <label for="comment">
-                            Комментарий к заказу
-                        </label>
+                        <label for="comment">Комментарий к заказу</label>
 
                         <textarea id="comment" name="comment" rows="5"
                             placeholder="Например, не класть лук..."></textarea>
@@ -239,34 +291,24 @@
 
                     <h3>Ваши данные</h3>
 
-
-                    <!-- Имя -->
                     <div class="form-field">
 
-                        <label for="customer-name">
-                            Ваше имя
-                        </label>
+                        <label for="customer-name">Ваше имя</label>
 
                         <input type="text" id="customer-name" name="customer_name" placeholder="Введите имя"
                             autocomplete="name" required>
 
                     </div>
 
-
-                    <!-- Email -->
                     <div class="form-field">
 
-                        <label for="email">
-                            Электронная почта
-                        </label>
+                        <label for="email">Электронная почта</label>
 
                         <input type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email"
                             required>
 
                     </div>
 
-
-                    <!-- Подписка на рассылку -->
                     <div class="checkbox-field">
 
                         <input type="checkbox" id="newsletter" name="newsletter" value="yes" checked>
@@ -277,34 +319,24 @@
 
                     </div>
 
-
-                    <!-- Телефон -->
                     <div class="form-field">
 
-                        <label for="phone">
-                            Номер телефона
-                        </label>
+                        <label for="phone">Номер телефона</label>
 
                         <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel"
                             required>
 
                     </div>
 
-
-                    <!-- Адрес -->
                     <div class="form-field">
 
-                        <label for="address">
-                            Адрес доставки
-                        </label>
+                        <label for="address">Адрес доставки</label>
 
                         <input type="text" id="address" name="address" placeholder="Улица, дом, квартира"
                             autocomplete="street-address" required>
 
                     </div>
 
-
-                    <!-- Время доставки -->
                     <fieldset class="radio-fieldset">
 
                         <legend>Время доставки</legend>
@@ -331,8 +363,6 @@
 
                     </fieldset>
 
-
-                    <!-- Указание времени -->
                     <div class="form-field">
 
                         <label for="delivery-time">
@@ -390,16 +420,12 @@
 
                 <p>
                     Телефон:
-                    <a href="tel:+74950000000">
-                        +7 (495) 000-00-00
-                    </a>
+                    <a href="tel:+74950000000">+7 (495) 000-00-00</a>
                 </p>
 
                 <p>
                     Электронная почта:
-                    <a href="mailto:hello@example.com">
-                        hello@example.com
-                    </a>
+                    <a href="mailto:hello@example.com">hello@example.com</a>
                 </p>
 
                 <p>Москва, Россия</p>
@@ -409,12 +435,17 @@
         </div>
 
         <div class="footer-bottom">
-
             <p>© 2026 LunchDay. Все права защищены.</p>
-
         </div>
 
     </footer>
+
+
+    <!-- JavaScript: строго такой порядок и такие имена файлов -->
+    <script src="./js/dishes.js"></script>
+    <script src="./js/render-dishes.js"></script>
+    <script src="./js/filter.js"></script>
+    <script src="./js/order.js"></script>
 
 </body>
 
