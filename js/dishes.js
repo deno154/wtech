@@ -1,12 +1,15 @@
-
 'use strict';
 
-window.dishes = [
+// Адрес API и ключ доступа
+const API_BASE = 'https://web-basics-api-gagashaggy.msk1.amvera.tech';
+const API_KEY = '33b5e159-8c9a-3703-975c-ab0f61b72701';
 
-    // ==============================
-    // СУПЫ
-    // ==============================
+const MY_DISHES_URL =
+    `${API_BASE}/labs/api/dishes/my?api_key=${encodeURIComponent(API_KEY)}`;
 
+// Прежний список блюд — состав и количество не меняем
+const localDishes = [
+    // Супы
     {
         keyword: 'fish-soup',
         name: 'Рыбный суп',
@@ -62,11 +65,7 @@ window.dishes = [
         kind: 'veg'
     },
 
-
-    // ==============================
-    // ГЛАВНЫЕ БЛЮДА
-    // ==============================
-
+    // Главные блюда
     {
         keyword: 'baked-salmon',
         name: 'Запечённый лосось',
@@ -122,11 +121,7 @@ window.dishes = [
         kind: 'veg'
     },
 
-
-    // ==============================
-    // САЛАТЫ И СТАРТЕРЫ
-    // ==============================
-
+    // Салаты и стартеры
     {
         keyword: 'tuna-salad',
         name: 'Салат с тунцом',
@@ -182,11 +177,7 @@ window.dishes = [
         kind: 'veg'
     },
 
-
-    // ==============================
-    // НАПИТКИ
-    // ==============================
-
+    // Напитки
     {
         keyword: 'orange-juice',
         name: 'Апельсиновый сок',
@@ -242,11 +233,7 @@ window.dishes = [
         kind: 'hot'
     },
 
-
-    // ==============================
-    // ДЕСЕРТЫ — 3 БЛЮДА
-    // ==============================
-
+    // Десерты
     {
         keyword: 'berry-yogurt',
         name: 'Ягодный йогурт',
@@ -274,5 +261,138 @@ window.dishes = [
         image: './images/dessert-sorbet.svg',
         kind: 'large'
     }
-
 ];
+
+// Преобразуем категорию проекта в формат API
+function convertCategoryToApi(category) {
+    return category === 'main' ? 'main-course' : category;
+}
+
+// Преобразуем категорию API в формат проекта
+function convertCategoryFromApi(category) {
+    return category === 'main-course' ? 'main' : category;
+}
+
+// Получаем массив блюд из ответа API
+function extractDishes(data) {
+    if (Array.isArray(data)) {
+        return data;
+    }
+
+    if (data && Array.isArray(data.dishes)) {
+        return data.dishes;
+    }
+
+    if (data && Array.isArray(data.data)) {
+        return data.data;
+    }
+
+    return [];
+}
+
+// Читаем ответ сервера
+async function readApiResponse(response) {
+    const responseText = await response.text();
+
+    let data = null;
+
+    try {
+        data = responseText ? JSON.parse(responseText) : null;
+    } catch (error) {
+        data = responseText;
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            `Ошибка API: ${response.status}. ${responseText}`
+        );
+    }
+
+    return data;
+}
+
+// Получаем пользовательский список блюд
+async function getMyDishes() {
+    const response = await fetch(MY_DISHES_URL);
+    const data = await readApiResponse(response);
+
+    return extractDishes(data);
+}
+
+// Отправляем прежний список блюд в пользовательский API
+async function saveInitialDishes() {
+    const dishesForApi = localDishes.map((dish, index) => ({
+        id: index + 1,
+        keyword: dish.keyword,
+        name: dish.name,
+        price: dish.price,
+        category: convertCategoryToApi(dish.category),
+        count: dish.count,
+        image: dish.image,
+        kind: dish.kind
+    }));
+
+    const response = await fetch(MY_DISHES_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(dishesForApi)
+    });
+
+    await readApiResponse(response);
+}
+
+// Приводим полученные данные к формату проекта
+function normalizeDish(dish) {
+    return {
+        id: dish.id,
+        keyword: dish.keyword,
+        name: dish.name,
+        price: Number(dish.price),
+        category: convertCategoryFromApi(dish.category),
+        count: dish.count,
+        image: dish.image,
+        kind: dish.kind
+    };
+}
+
+// Загружаем блюда через API
+async function loadDishes() {
+    try {
+        // Сначала проверяем пользовательский список
+        let apiDishes = await getMyDishes();
+
+        // Если список пуст, сохраняем в API прежние 27 блюд
+        if (apiDishes.length === 0) {
+            await saveInitialDishes();
+            apiDishes = await getMyDishes();
+        }
+
+        if (apiDishes.length === 0) {
+            throw new Error('API вернул пустой список блюд.');
+        }
+
+        console.log('Блюда успешно загружены из API:', apiDishes.length);
+
+        return apiDishes.map(normalizeDish);
+
+    } catch (error) {
+        console.error('Не удалось загрузить блюда из API:', error);
+
+        // Резервный вариант сохраняет работоспособность сайта
+        // при временной недоступности сервера
+        console.warn('Используется прежний локальный список блюд.');
+
+        return localDishes.map((dish, index) => ({
+            ...dish,
+            id: index + 1
+        }));
+    }
+}
+
+// Делаем функцию доступной другим скриптам
+window.loadDishes = loadDishes;
+
+// Начальное значение массива
+window.dishes = [];
