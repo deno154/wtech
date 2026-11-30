@@ -9,15 +9,21 @@
 
     <title>Собрать ланч — LunchDay</title>
 
-    <!-- Подключение Google Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Подключение CSS -->
+    <!-- CSS -->
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/lunch.css">
+
+    <!-- JavaScript. Порядок подключения важен -->
+    <script src="./js/dishes.js" defer></script>
+    <script src="./js/render-dishes.js" defer></script>
+    <script src="./js/order.js" defer></script>
+
 </head>
 
 <body>
@@ -76,7 +82,7 @@
     </header>
 
 
-    <!-- Основное содержимое страницы -->
+    <!-- Основное содержимое -->
     <main class="container lunch-main">
 
         <!-- Супы -->
@@ -84,45 +90,8 @@
 
             <h2>Супы</h2>
 
-            <div class="dish-grid">
-
-                <div class="dish-card">
-
-                    <img src="./images/soup-tomato.jpg" alt="Томатный суп" width="600" height="400">
-
-                    <p class="dish-price">250 ₽</p>
-                    <p class="dish-name">Томатный суп</p>
-                    <p class="dish-weight">300 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/soup-mushroom.jpg" alt="Грибной крем-суп" width="600" height="400">
-
-                    <p class="dish-price">290 ₽</p>
-                    <p class="dish-name">Грибной крем-суп</p>
-                    <p class="dish-weight">300 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/soup-chicken.jpg" alt="Куриный бульон" width="600" height="400">
-
-                    <p class="dish-price">270 ₽</p>
-                    <p class="dish-name">Куриный бульон</p>
-                    <p class="dish-weight">300 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-            </div>
+            <!-- Карточки создаются JavaScript -->
+            <div class="dish-grid"></div>
 
         </section>
 
@@ -132,45 +101,8 @@
 
             <h2>Главные блюда</h2>
 
-            <div class="dish-grid">
-
-                <div class="dish-card">
-
-                    <img src="./images/main-carbonara.jpg" alt="Паста Карбонара" width="600" height="400">
-
-                    <p class="dish-price">420 ₽</p>
-                    <p class="dish-name">Паста Карбонара</p>
-                    <p class="dish-weight">350 г</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/main-chicken.jpg" alt="Куриная грудка с овощами" width="600" height="400">
-
-                    <p class="dish-price">450 ₽</p>
-                    <p class="dish-name">Куриная грудка с овощами</p>
-                    <p class="dish-weight">350 г</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/main-salmon.jpg" alt="Боул с лососем" width="600" height="400">
-
-                    <p class="dish-price">480 ₽</p>
-                    <p class="dish-name">Боул с лососем</p>
-                    <p class="dish-weight">350 г</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-            </div>
+            <!-- Карточки создаются JavaScript -->
+            <div class="dish-grid"></div>
 
         </section>
 
@@ -180,45 +112,8 @@
 
             <h2>Напитки</h2>
 
-            <div class="dish-grid">
-
-                <div class="dish-card">
-
-                    <img src="./images/drink-orange-juice.jpg" alt="Апельсиновый сок" width="600" height="400">
-
-                    <p class="dish-price">150 ₽</p>
-                    <p class="dish-name">Апельсиновый сок</p>
-                    <p class="dish-weight">250 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/drink-black-tea.jpg" alt="Чёрный чай" width="600" height="400">
-
-                    <p class="dish-price">120 ₽</p>
-                    <p class="dish-name">Чёрный чай</p>
-                    <p class="dish-weight">200 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-                <div class="dish-card">
-
-                    <img src="./images/drink-cappuccino.jpg" alt="Капучино" width="600" height="400">
-
-                    <p class="dish-price">180 ₽</p>
-                    <p class="dish-name">Капучино</p>
-                    <p class="dish-weight">200 мл</p>
-
-                    <button type="button">Добавить</button>
-
-                </div>
-
-            </div>
+            <!-- Карточки создаются JavaScript -->
+            <div class="dish-grid"></div>
 
         </section>
 
@@ -234,112 +129,98 @@
 
             <h2>Оформить заказ</h2>
 
-            <p>Заполните данные, чтобы заказать бизнес-ланч.</p>
+            <p>
+                Выберите блюда и заполните данные для доставки.
+            </p>
 
         </div>
 
 
-        <!-- Отправка формы на HTTPBin -->
         <form class="order-form" action="https://httpbin.org/post" method="POST">
 
             <div class="form-columns">
 
 
-                <!-- Блок заказа клиента -->
-                <div class="form-block">
+                <!-- Блок выбранного заказа -->
+                <div class="form-block order-summary">
 
                     <h3>Ваш заказ</h3>
 
-                    <!-- Выбор супа -->
-                    <div class="form-field">
-
-                        <label for="soup">Выберите суп</label>
-
-                        <select id="soup" name="soup" required>
-
-                            <option value="" selected disabled>
-                                Выберите суп
-                            </option>
-
-                            <option value="tomato">
-                                Томатный суп
-                            </option>
-
-                            <option value="mushroom">
-                                Грибной крем-суп
-                            </option>
-
-                            <option value="chicken-broth">
-                                Куриный бульон
-                            </option>
-
-                        </select>
-
-                    </div>
+                    <!-- Показывается до выбора первого блюда -->
+                    <p class="empty-order" id="empty-order">
+                        Ничего не выбрано
+                    </p>
 
 
-                    <!-- Выбор главного блюда -->
-                    <div class="form-field">
-
-                        <label for="main-dish">
-                            Выберите главное блюдо
-                        </label>
-
-                        <select id="main-dish" name="main_dish" required>
-
-                            <option value="" selected disabled>
-                                Выберите главное блюдо
-                            </option>
-
-                            <option value="carbonara">
-                                Паста Карбонара
-                            </option>
-
-                            <option value="chicken">
-                                Куриная грудка с овощами
-                            </option>
-
-                            <option value="salmon">
-                                Боул с лососем
-                            </option>
-
-                        </select>
-
-                    </div>
+                    <!-- Список выбранных блюд -->
+                    <div class="selected-order-list" id="selected-order-list" hidden>
 
 
-                    <!-- Выбор напитка -->
-                    <div class="form-field">
+                        <!-- Суп -->
+                        <div class="selected-order-item">
 
-                        <label for="drink">
-                            Выберите напиток
-                        </label>
+                            <h4>Супы</h4>
 
-                        <select id="drink" name="drink" required>
+                            <p id="selected-soup">
+                                Блюдо не выбрано
+                            </p>
 
-                            <option value="" selected disabled>
-                                Выберите напиток
-                            </option>
+                        </div>
 
-                            <option value="orange-juice">
-                                Апельсиновый сок
-                            </option>
 
-                            <option value="black-tea">
-                                Чёрный чай
-                            </option>
+                        <!-- Главное блюдо -->
+                        <div class="selected-order-item">
 
-                            <option value="cappuccino">
-                                Капучино
-                            </option>
+                            <h4>Главные блюда</h4>
 
-                        </select>
+                            <p id="selected-main">
+                                Блюдо не выбрано
+                            </p>
+
+                        </div>
+
+
+                        <!-- Напиток -->
+                        <div class="selected-order-item">
+
+                            <h4>Напитки</h4>
+
+                            <p id="selected-drink">
+                                Напиток не выбран
+                            </p>
+
+                        </div>
+
+
+                        <!-- Итоговая стоимость -->
+                        <div class="order-total" id="order-total-block" hidden>
+
+                            <span>Стоимость заказа:</span>
+
+                            <strong id="order-total">0 ₽</strong>
+
+                        </div>
 
                     </div>
+
+
+                    <!-- Сообщение об ошибке выбора блюд -->
+                    <p class="order-validation" id="order-validation" role="alert" hidden>
+                    </p>
+
+
+                    <!-- Скрытые поля для отправки заказа -->
+                    <input type="hidden" name="soup" id="selected-soup-value">
+
+                    <input type="hidden" name="main_dish" id="selected-main-value">
+
+                    <input type="hidden" name="drink" id="selected-drink-value">
+
+                    <input type="hidden" name="order_total" id="selected-total-value" value="">
 
 
                     <!-- Комментарий -->
-                    <div class="form-field">
+                    <div class="form-field comment-field">
 
                         <label for="comment">
                             Комментарий к заказу
@@ -353,7 +234,7 @@
                 </div>
 
 
-                <!-- Блок данных клиента -->
+                <!-- Данные клиента -->
                 <div class="form-block">
 
                     <h3>Ваши данные</h3>
@@ -423,7 +304,7 @@
                     </div>
 
 
-                    <!-- Выбор времени доставки -->
+                    <!-- Время доставки -->
                     <fieldset class="radio-fieldset">
 
                         <legend>Время доставки</legend>
@@ -467,7 +348,7 @@
             </div>
 
 
-            <!-- Кнопки формы -->
+            <!-- Кнопки -->
             <div class="form-actions">
 
                 <button type="reset" class="reset-button">

@@ -1,5 +1,5 @@
 /* ==============================
-   Основное содержимое страницы
+   Основное содержимое
    ============================== */
 
 .lunch-main {
@@ -57,7 +57,15 @@
     transition: border-color 0.3s ease;
 }
 
+
+/* При наведении */
 .dish-card:hover {
+    border: 2px solid tomato;
+}
+
+
+/* Выбранная карточка */
+.dish-card.is-selected {
     border: 2px solid tomato;
 }
 
@@ -91,7 +99,7 @@
 
 
 /* ==============================
-   Название блюда
+   Название
    ============================== */
 
 .dish-name {
@@ -144,7 +152,16 @@
         color 0.3s ease;
 }
 
+
+/* Кнопка при наведении на карточку */
 .dish-card:hover button {
+    background-color: tomato;
+    color: #ffffff;
+}
+
+
+/* Кнопка выбранного блюда */
+.dish-card.is-selected button {
     background-color: tomato;
     color: #ffffff;
 }
@@ -192,7 +209,7 @@
 }
 
 
-/* Две колонки формы */
+/* Две колонки */
 
 .form-columns {
     display: grid;
@@ -201,7 +218,7 @@
 }
 
 
-/* Блоки с информацией */
+/* Блоки формы */
 
 .form-block {
     background-color: #f7f7f7;
@@ -220,14 +237,95 @@
 }
 
 
-/* Поля формы */
+/* ==============================
+   Выбранные блюда
+   ============================== */
+
+.empty-order {
+    color: #888888;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+
+/* Список выбранных категорий */
+
+.selected-order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* Категория заказа */
+
+.selected-order-item {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.selected-order-item h4 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #292929;
+    margin-bottom: 7px;
+}
+
+.selected-order-item p {
+    font-size: 16px;
+    color: #666666;
+    margin-bottom: 0;
+}
+
+
+/* Итоговая стоимость */
+
+.order-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-top: 15px;
+    margin-top: 5px;
+
+    border-top: 2px solid #dddddd;
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.order-total strong {
+    color: tomato;
+    font-size: 23px;
+}
+
+
+/* Сообщение об ошибке */
+
+.order-validation {
+    color: tomato;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+
+/* Сохраняем корректную работу скрытых блоков */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   Поля формы
+   ============================== */
 
 .form-field {
     display: flex;
     flex-direction: column;
-
     gap: 8px;
-
     margin-bottom: 20px;
 }
 
@@ -238,15 +336,13 @@
 }
 
 
-/* Общие стили input, select и textarea */
+/* Общие стили полей */
 
 .form-field input,
 .form-field select,
 .form-field textarea {
     width: 100%;
-
     padding: 12px 14px;
-
     min-height: 48px;
 
     border: 1px solid #cccccc;
@@ -264,7 +360,7 @@
 }
 
 
-/* Изменение границы при фокусе */
+/* Фокус */
 
 .form-field input:focus,
 .form-field select:focus,
@@ -273,7 +369,7 @@
 }
 
 
-/* Многострочное поле */
+/* Комментарий */
 
 .form-field textarea {
     min-height: 120px;
@@ -289,18 +385,14 @@
     display: flex;
     align-items: flex-start;
     gap: 10px;
-
     margin-bottom: 22px;
 }
 
 .checkbox-field input {
     width: 18px;
     height: 18px;
-
     margin-top: 4px;
-
     flex-shrink: 0;
-
     accent-color: tomato;
     cursor: pointer;
 }
@@ -313,7 +405,7 @@
 
 
 /* ==============================
-   Переключатель времени доставки
+   Время доставки
    ============================== */
 
 .radio-fieldset {
@@ -333,14 +425,12 @@
     display: flex;
     align-items: center;
     gap: 10px;
-
     margin-bottom: 10px;
 }
 
 .radio-option input {
     width: 18px;
     height: 18px;
-
     accent-color: tomato;
     cursor: pointer;
 }
@@ -360,7 +450,6 @@
     display: flex;
     justify-content: flex-end;
     gap: 15px;
-
     margin-top: 30px;
 }
 
@@ -382,7 +471,7 @@
 }
 
 
-/* Кнопка сброса */
+/* Сброс */
 
 .reset-button {
     background-color: #e8e8e8;
@@ -394,7 +483,7 @@
 }
 
 
-/* Кнопка отправки */
+/* Отправка */
 
 .submit-button {
     background-color: tomato;
@@ -416,7 +505,6 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Форма становится одноколоночной */
     .form-columns {
         grid-template-columns: 1fr;
     }
