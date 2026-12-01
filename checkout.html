@@ -41,6 +41,7 @@
                     <li><a href="lunch.html#soups">Наше меню</a></li>
                     <li><a href="lunch.html">Собрать ланч</a></li>
                     <li><a href="checkout.html" id="active">Оформить заказ</a></li>
+                    <li><a href="orders.html">Заказы</a></li>
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
 
@@ -95,26 +96,32 @@
                             <h3>Ваш заказ</h3>
 
                             <div class="checkout-summary-list" id="checkout-summary-list">
+
                                 <div class="summary-row">
                                     <span>Суп</span>
                                     <span id="summary-soup">Не выбран</span>
                                 </div>
+
                                 <div class="summary-row">
                                     <span>Главное блюдо</span>
                                     <span id="summary-main">Не выбрано</span>
                                 </div>
+
                                 <div class="summary-row">
                                     <span>Салат</span>
                                     <span id="summary-salad">Не выбран</span>
                                 </div>
+
                                 <div class="summary-row">
                                     <span>Напиток</span>
                                     <span id="summary-drink">Не выбран</span>
                                 </div>
+
                                 <div class="summary-row">
                                     <span>Десерт</span>
                                     <span id="summary-dessert">Не выбран</span>
                                 </div>
+
                             </div>
 
                             <div class="order-total">
@@ -124,9 +131,11 @@
 
                             <div class="form-field comment-field">
                                 <label for="comment">Комментарий к заказу</label>
+
                                 <textarea id="comment" name="comment" rows="5"
                                     placeholder="Например, не класть лук..."></textarea>
                             </div>
+
                         </div>
 
 
@@ -135,18 +144,21 @@
 
                             <div class="form-field">
                                 <label for="customer-name">Ваше имя</label>
+
                                 <input type="text" id="customer-name" name="full_name" placeholder="Введите имя"
                                     autocomplete="name" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="email">Электронная почта</label>
+
                                 <input type="email" id="email" name="email" placeholder="example@mail.com"
                                     autocomplete="email" required>
                             </div>
 
                             <div class="checkbox-field">
                                 <input type="checkbox" id="newsletter" name="subscribe" value="1" checked>
+
                                 <label for="newsletter">
                                     Согласен получать информацию о новинках и акциях
                                 </label>
@@ -154,12 +166,14 @@
 
                             <div class="form-field">
                                 <label for="phone">Номер телефона</label>
+
                                 <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67"
                                     autocomplete="tel" required>
                             </div>
 
                             <div class="form-field">
                                 <label for="address">Адрес доставки</label>
+
                                 <input type="text" id="address" name="delivery_address"
                                     placeholder="Улица, дом, квартира" autocomplete="street-address" required>
                             </div>
@@ -169,21 +183,26 @@
 
                                 <div class="radio-option">
                                     <input type="radio" id="delivery-now" name="delivery_type" value="now" required>
+
                                     <label for="delivery-now">Как можно скорее</label>
                                 </div>
 
                                 <div class="radio-option">
                                     <input type="radio" id="delivery-by-time" name="delivery_type" value="by_time"
                                         required>
+
                                     <label for="delivery-by-time">К указанному времени</label>
                                 </div>
+
                             </fieldset>
 
                             <div class="form-field" id="delivery-time-field">
                                 <label for="delivery-time">Укажите время доставки</label>
+
                                 <input type="time" id="delivery-time" name="delivery_time" min="07:00" max="23:00"
                                     step="300">
                             </div>
+
                         </div>
 
                     </div>
@@ -195,6 +214,7 @@
                     </div>
 
                     <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+
                 </form>
             </section>
 

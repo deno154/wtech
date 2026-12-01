@@ -40,6 +40,7 @@
                     <li><a href="#soups">Наше меню</a></li>
                     <li><a href="lunch.html" id="active">Собрать ланч</a></li>
                     <li><a href="checkout.html">Оформить заказ</a></li>
+                    <li><a href="orders.html">Заказы</a></li>
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
 
@@ -198,10 +199,7 @@
     </main>
 
 
-    <!-- ==============================
-         ДОСТУПНЫЕ ВАРИАНТЫ ЛАНЧА
-         ============================== -->
-
+    <!-- Доступные варианты ланча -->
     <section class="combinations-section container" id="lunch-combinations">
 
         <div class="combinations-heading">
@@ -218,7 +216,6 @@
 
 
         <div class="combinations-grid">
-
 
             <!-- Вариант 1 -->
             <article class="combination-card">
@@ -401,12 +398,16 @@
 
     <!-- Панель текущего заказа -->
     <section class="sticky-order-panel container" id="lunch-order-panel" hidden aria-live="polite">
+
         <div class="sticky-order-info">
             <span>Ваш заказ</span>
             <strong id="lunch-order-total">0 ₽</strong>
         </div>
-        <a class="sticky-checkout-link" id="checkout-link" href="checkout.html" aria-disabled="true">Перейти к
-            оформлению</a>
+
+        <a class="sticky-checkout-link" id="checkout-link" href="checkout.html" aria-disabled="true">
+            Перейти к оформлению
+        </a>
+
     </section>
 
 

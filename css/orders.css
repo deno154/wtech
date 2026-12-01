@@ -1,0 +1,348 @@
+/* Стили страницы истории заказов */
+
+.orders-main {
+    padding-top: 48px;
+    padding-bottom: 72px;
+    min-height: 360px;
+}
+
+.orders-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.orders-heading h2 {
+    margin: 0;
+}
+
+.orders-refresh-button,
+.dialog-button {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.orders-refresh-button,
+.dialog-primary {
+    color: #fff;
+    background: #e87932;
+}
+
+.orders-message {
+    margin: 18px 0;
+    color: #666;
+}
+
+.orders-error {
+    color: #b42318;
+}
+
+.orders-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* Карточка заказа */
+
+.order-card {
+    padding: 22px;
+    border: 1px solid #e8e4df;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgb(35 27 20 / 5%);
+}
+
+.order-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 14px;
+}
+
+.order-card-number {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.order-card-date {
+    margin: 4px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.order-card-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 24px;
+    margin: 0 0 18px;
+}
+
+.order-card-info dt {
+    color: #777;
+}
+
+.order-card-info dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.order-card-dishes {
+    grid-column: 1 / -1;
+}
+
+.order-card-dishes dd {
+    margin-top: 5px;
+    text-align: left;
+    font-weight: 500;
+}
+
+/* Кнопки действий */
+
+.order-card-actions,
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.order-action-button {
+    border: 1px solid #e87932;
+    border-radius: 9px;
+    padding: 9px 15px;
+    color: #d76520;
+    background: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.order-action-button:hover {
+    color: #fff;
+    background: #e87932;
+}
+
+.order-action-delete {
+    border-color: #c83d3d;
+    color: #b42318;
+}
+
+.order-action-delete:hover,
+.dialog-danger {
+    color: #fff;
+    background: #b42318;
+}
+
+/* Модальные окна */
+
+.order-dialog {
+    width: min(620px, calc(100% - 28px));
+    max-height: min(86vh, 820px);
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 18px;
+    color: #292522;
+    background: #fff;
+    box-shadow: 0 20px 70px rgb(0 0 0 / 25%);
+}
+
+.order-dialog::backdrop {
+    background: rgb(25 20 17 / 55%);
+}
+
+.order-dialog form {
+    margin: 0;
+}
+
+.dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #eee8e2;
+    background: #fff;
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.dialog-close {
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    color: #514a44;
+    background: #f3f0ed;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.dialog-content {
+    padding: 22px 24px;
+}
+
+/* Информация о заказе */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: minmax(125px, .7fr) minmax(0, 1.3fr);
+    gap: 12px 18px;
+}
+
+.details-grid dt {
+    color: #777;
+}
+
+.details-grid dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Форма редактирования */
+
+.edit-fields {
+    display: grid;
+    gap: 8px;
+}
+
+.edit-fields label {
+    margin-top: 7px;
+    font-weight: 700;
+}
+
+.edit-fields input,
+.edit-fields select,
+.edit-fields textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d8d2cc;
+    border-radius: 8px;
+    color: inherit;
+    background: #fff;
+    font: inherit;
+}
+
+.edit-fields textarea {
+    resize: vertical;
+}
+
+.dialog-actions {
+    padding: 0 24px 24px;
+}
+
+.dialog-secondary {
+    color: #4e4944;
+    background: #eeeae6;
+}
+
+.dialog-danger {
+    border: 0;
+}
+
+.dialog-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.order-delete-dialog {
+    width: min(440px, calc(100% - 28px));
+}
+
+/* Всплывающие уведомления */
+
+.orders-toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 20;
+    max-width: min(420px, calc(100% - 44px));
+    padding: 13px 18px;
+    border-radius: 10px;
+    color: #fff;
+    background: #287a49;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+
+.orders-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.orders-toast.is-error {
+    background: #b42318;
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 640px) {
+    .orders-main {
+        padding-top: 30px;
+        padding-bottom: 48px;
+    }
+
+    .orders-heading {
+        align-items: flex-start;
+    }
+
+    .order-card {
+        padding: 17px;
+    }
+
+    .order-card-top {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .order-card-info {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .order-card-info dd,
+    .order-card-dishes dd {
+        text-align: left;
+    }
+
+    .dialog-header,
+    .dialog-content {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .dialog-actions {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .details-grid dd {
+        margin-bottom: 9px;
+    }
+}
