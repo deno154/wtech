@@ -1,4 +1,3 @@
-
 'use strict';
 
 // Допустимые комбинации ланча
@@ -170,19 +169,13 @@ function showNotification(message) {
 // Проверка при отправке формы
 const orderFormForValidation = document.querySelector('.order-form');
 
-orderFormForValidation.addEventListener('submit', event => {
+if (orderFormForValidation) {
+    orderFormForValidation.addEventListener('submit', event => {
+        const message = getNotificationMessage();
 
-    // Получаем сообщение об ошибке
-    const message = getNotificationMessage();
-
-    // Если заказ неправильный, запрещаем отправку
-    if (message !== null) {
-
-        event.preventDefault();
-
-        // Показываем уведомление
-        showNotification(message);
-
-    }
-
-});
+        if (message !== null) {
+            event.preventDefault();
+            showNotification(message);
+        }
+    });
+}

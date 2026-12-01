@@ -143,14 +143,14 @@ function renderDishes(dishes) {
 }
 
 // Загружаем данные и создаём карточки
-window.loadDishes()
+window.dishesReady = window.loadDishes()
     .then(dishes => {
         window.dishes = dishes;
-
         renderDishes(dishes);
-
         console.log('Карточки блюд отображены на странице.');
+        return dishes;
     })
     .catch(error => {
         console.error('Ошибка отображения блюд:', error);
+        throw error;
     });

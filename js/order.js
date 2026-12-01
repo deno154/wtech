@@ -1,7 +1,7 @@
-
 'use strict';
 
-// Все выбранные блюда
+const ORDER_STORAGE_KEY = 'lunchDaySelectedDishIds';
+
 const selectedDishes = {
     soup: null,
     main: null,
@@ -10,204 +10,139 @@ const selectedDishes = {
     dessert: null
 };
 
-// Делаем объект доступным другим скриптам
 window.selectedDishes = selectedDishes;
 
+const orderTotalElement = document.querySelector('#lunch-order-total');
+const orderPanel = document.querySelector('#lunch-order-panel');
+const checkoutLink = document.querySelector('#checkout-link');
 
-// Элементы заказа
-const emptyOrder = document.querySelector('#empty-order');
+const validCombinations = [
+    ['soup', 'main', 'salad', 'drink'],
+    ['soup', 'main', 'drink'],
+    ['soup', 'salad', 'drink'],
+    ['main', 'salad', 'drink'],
+    ['main', 'drink']
+];
 
-const selectedOrderList = document.querySelector(
-    '#selected-order-list'
-);
-
-const totalBlock = document.querySelector('#order-total-block');
-
-const totalElement = document.querySelector('#order-total');
-
-
-// Элементы отображения блюд
-const selectedElements = {
-    soup: document.querySelector('#selected-soup'),
-    main: document.querySelector('#selected-main'),
-    salad: document.querySelector('#selected-salad'),
-    drink: document.querySelector('#selected-drink'),
-    dessert: document.querySelector('#selected-dessert')
-};
-
-
-// Скрытые поля формы
-const hiddenInputs = {
-    soup: document.querySelector('#selected-soup-value'),
-    main: document.querySelector('#selected-main-value'),
-    salad: document.querySelector('#selected-salad-value'),
-    drink: document.querySelector('#selected-drink-value'),
-    dessert: document.querySelector('#selected-dessert-value')
-};
-
-const totalInput = document.querySelector('#selected-total-value');
-
-
-// Сообщения для незаполненных категорий
-const placeholders = {
-    soup: 'Блюдо не выбрано',
-    main: 'Блюдо не выбрано',
-    salad: 'Блюдо не выбрано',
-    drink: 'Напиток не выбран',
-    dessert: 'Десерт не выбран'
-};
-
-
-// Обновляем информацию о заказе
-function updateOrderSummary() {
-
-    // Проверяем, выбрано ли хотя бы одно блюдо
-    const hasSelection = Object.values(selectedDishes).some(
-        dish => dish !== null
-    );
-
-    // Показываем начальное сообщение
-    emptyOrder.hidden = hasSelection;
-
-    // Показываем список категорий
-    selectedOrderList.hidden = !hasSelection;
-
-    // Показываем итоговую стоимость
-    totalBlock.hidden = !hasSelection;
-
-
-    // Обновляем информацию по каждой категории
+function getSelectedDishIds() {
+    const ids = {};
     Object.keys(selectedDishes).forEach(category => {
+        ids[category] = selectedDishes[category]
+            ? Number(selectedDishes[category].id)
+            : null;
+    });
+    return ids;
+}
 
-        const dish = selectedDishes[category];
+// В localStorage хранятся только числовые ID блюд.
+function saveSelectedDishIds() {
+    try {
+        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(getSelectedDishIds()));
+    } catch (error) {
+        console.error('Не удалось сохранить заказ:', error);
+    }
+}
 
-        if (dish) {
-
-            selectedElements[category].textContent =
-                `${dish.name} — ${dish.price} ₽`;
-
-            // Записываем название блюда для отправки на сервер
-            hiddenInputs[category].value = dish.keyword;
-
-        } else {
-
-            selectedElements[category].textContent =
-                placeholders[category];
-
-            hiddenInputs[category].value = '';
-
-        }
-
+function isCurrentOrderValid() {
+    const categories = Object.keys(selectedDishes).filter(category => {
+        return selectedDishes[category] !== null && category !== 'dessert';
     });
 
+    return validCombinations.some(combination => {
+        return combination.length === categories.length
+            && combination.every(category => categories.includes(category));
+    });
+}
 
-    // Рассчитываем стоимость всех выбранных блюд
-    const total = Object.values(selectedDishes).reduce(
-        (sum, dish) => sum + (dish ? dish.price : 0),
-        0
-    );
+function updateOrderPanel() {
+    const selected = Object.values(selectedDishes).filter(Boolean);
+    const hasSelection = selected.length > 0;
 
-    // Отображаем стоимость
-    totalElement.textContent =
-        `${total.toLocaleString('ru-RU')} ₽`;
+    if (orderPanel) orderPanel.hidden = !hasSelection;
 
-    // Записываем сумму в скрытое поле формы
-    totalInput.value = String(total);
+    const total = selected.reduce((sum, dish) => sum + Number(dish.price || 0), 0);
+    if (orderTotalElement) {
+        orderTotalElement.textContent = `${total.toLocaleString('ru-RU')} ₽`;
+    }
 
+    if (checkoutLink) {
+        const valid = isCurrentOrderValid();
+        checkoutLink.classList.toggle('is-disabled', !valid);
+        checkoutLink.setAttribute('aria-disabled', String(!valid));
+        checkoutLink.title = valid
+            ? 'Перейти к оформлению заказа'
+            : 'Сначала соберите допустимую комбинацию ланча';
+    }
 
-    // Обновляем выбранные карточки
     document.querySelectorAll('.dish-card').forEach(card => {
+        const dish = window.dishes.find(item => item.keyword === card.dataset.dish);
+        if (!dish) return;
 
-        const dish = window.dishes.find(
-            item => item.keyword === card.dataset.dish
-        );
-
-        if (!dish) {
-            return;
-        }
-
-        const isSelected =
-            selectedDishes[dish.category]?.keyword === dish.keyword;
-
+        const isSelected = selectedDishes[dish.category]?.id === dish.id;
         card.classList.toggle('is-selected', isSelected);
 
         const button = card.querySelector('.dish-add-button');
-
         if (button) {
-
-            button.textContent = isSelected
-                ? 'Выбрано'
-                : 'Добавить';
-
-            button.setAttribute(
-                'aria-pressed',
-                String(isSelected)
-            );
-
+            button.textContent = isSelected ? 'Выбрано' : 'Добавить';
+            button.setAttribute('aria-pressed', String(isSelected));
         }
-
     });
-
 }
 
-
-// Выбор блюда
 function selectDish(keyword) {
+    const dish = window.dishes.find(item => item.keyword === keyword);
+    if (!dish) return;
 
-    // Ищем блюдо в массиве
-    const dish = window.dishes.find(
-        item => item.keyword === keyword
-    );
+    selectedDishes[dish.category] = dish;
+    saveSelectedDishIds();
+    updateOrderPanel();
+}
 
-    if (!dish) {
-        return;
+function restoreSelectedDishes() {
+    let savedIds = {};
+
+    try {
+        savedIds = JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY) || '{}');
+    } catch (error) {
+        console.error('Не удалось прочитать сохранённый заказ:', error);
     }
 
-    // Записываем блюдо в соответствующую категорию
-    // Предыдущий выбор этой категории заменяется
-    selectedDishes[dish.category] = dish;
+    Object.keys(selectedDishes).forEach(category => {
+        const savedId = savedIds[category];
+        selectedDishes[category] = savedId == null
+            ? null
+            : window.dishes.find(dish => {
+                return dish.category === category
+                    && String(dish.id) === String(savedId);
+            }) || null;
+    });
 
-    // Обновляем заказ
-    updateOrderSummary();
-
+    saveSelectedDishIds();
+    updateOrderPanel();
 }
 
-
-// Обрабатываем клики по карточкам блюд
 document.querySelectorAll('.dish-grid').forEach(grid => {
-
     grid.addEventListener('click', event => {
-
         const card = event.target.closest('.dish-card');
-
-        if (!card || !grid.contains(card)) {
-            return;
-        }
-
+        if (!card || !grid.contains(card)) return;
         selectDish(card.dataset.dish);
-
     });
-
 });
 
-
-// Находим форму
-const orderForm = document.querySelector('.order-form');
-
-
-// Сбрасываем заказ
-orderForm.addEventListener('reset', () => {
-
-    // Очищаем все выбранные категории
-    Object.keys(selectedDishes).forEach(category => {
-        selectedDishes[category] = null;
+if (checkoutLink) {
+    checkoutLink.addEventListener('click', event => {
+        if (!isCurrentOrderValid()) {
+            event.preventDefault();
+            if (typeof showNotification === 'function') {
+                showNotification('Соберите допустимый вариант ланча и добавьте напиток.');
+            } else {
+                alert('Соберите допустимый вариант ланча и добавьте напиток.');
+            }
+        }
     });
+}
 
-    // Обновляем отображение заказа
-    updateOrderSummary();
-
-});
-
-
-// Начальное состояние заказа
-updateOrderSummary();
+if (window.dishesReady) {
+    window.dishesReady.then(restoreSelectedDishes)
+        .catch(error => console.error(error));
+}
