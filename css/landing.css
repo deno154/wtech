@@ -1,0 +1,483 @@
+/* ==============================
+   Общие настройки лендинга
+   ============================== */
+
+:root {
+    --orange: #ff6347;
+    --orange-dark: #e6533b;
+    --dark: #222222;
+    --text: #292929;
+    --muted: #6c757d;
+    --light: #f7f7f7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--text);
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+section {
+    scroll-margin-top: 75px;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   Навигация
+   ============================== */
+
+.navbar {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--orange);
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: #eeeeee;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--orange);
+}
+
+
+/* ==============================
+   Кнопки
+   ============================== */
+
+.btn-orange {
+    color: #ffffff;
+    background-color: var(--orange);
+    border: 1px solid var(--orange);
+    border-radius: 8px;
+    padding: 11px 22px;
+    font-weight: 800;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-orange:hover,
+.btn-orange:focus {
+    color: #ffffff;
+    background-color: var(--orange-dark);
+    border-color: var(--orange-dark);
+}
+
+
+/* ==============================
+   Главный экран
+   ============================== */
+
+.hero-section {
+    padding: 90px 0;
+    background: linear-gradient(135deg, #fff5f1 0%, #fffaf7 55%, #ffffff 100%);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--orange);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    color: var(--dark);
+    line-height: 1.12;
+}
+
+.hero-content .lead {
+    color: #5f5f5f;
+    font-size: 19px;
+}
+
+.hero-note {
+    color: #666666;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero-note span {
+    margin-right: 5px;
+}
+
+.hero-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 540px;
+    max-height: 430px;
+    object-fit: contain;
+}
+
+
+/* ==============================
+   Общие секции
+   ============================== */
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    color: var(--dark);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.section-text {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+
+/* ==============================
+   Преимущества
+   ============================== */
+
+.advantages-section {
+    background-color: var(--light);
+}
+
+.advantage-card {
+    padding: 30px 22px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.advantage-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    background-color: #fff0eb;
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.advantage-card h3 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.advantage-card p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   Таблица популярных блюд
+   ============================== */
+
+.popular-table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.popular-table thead th {
+    padding: 16px;
+    color: #ffffff;
+    background-color: var(--dark);
+    border-bottom: none;
+}
+
+.popular-table tbody td {
+    padding: 15px 16px;
+}
+
+
+/* ==============================
+   Призыв к действию
+   ============================== */
+
+.cta-section {
+    color: #ffffff;
+    background: linear-gradient(135deg, #282828, #444444);
+}
+
+.cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.cta-content h2 {
+    color: #ffffff;
+}
+
+.cta-content .lead {
+    color: #dddddd;
+}
+
+
+/* ==============================
+   Форма и контакты
+   ============================== */
+
+.feedback-card,
+.contact-card {
+    height: 100%;
+    padding: 32px;
+    background-color: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.feedback-card h3,
+.contact-card h3 {
+    color: var(--dark);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.form-label {
+    font-weight: 700;
+}
+
+.form-control {
+    padding: 12px 14px;
+    border-color: #dddddd;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 0.2rem rgba(255, 99, 71, 0.15);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background-color: #fff0eb;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.contact-item h4,
+.contact-hours h4 {
+    margin-bottom: 5px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.contact-item p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+.contact-item a {
+    color: var(--orange-dark);
+    font-weight: 700;
+}
+
+.contact-item a:hover {
+    text-decoration: underline;
+}
+
+.contact-hours {
+    padding-top: 20px;
+    border-top: 1px solid #eeeeee;
+}
+
+.contact-hours p {
+    margin-bottom: 3px;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   Подвал
+   ============================== */
+
+.footer {
+    padding: 35px 0 20px;
+    color: #ffffff;
+    background-color: var(--dark);
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.footer-logo:hover {
+    color: #ffffff;
+}
+
+.footer-description {
+    color: #cccccc;
+}
+
+.footer-link {
+    color: #eeeeee;
+    font-weight: 600;
+}
+
+.footer-link:hover {
+    color: var(--orange);
+}
+
+.footer-separator {
+    margin: 0 8px;
+    color: #777777;
+}
+
+.footer-divider {
+    margin: 25px 0 15px;
+    border-color: #555555;
+}
+
+.footer-copy {
+    color: #aaaaaa;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   Адаптация для планшетов
+   ============================== */
+
+@media (max-width: 991.98px) {
+    .hero-section {
+        padding: 65px 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-content .d-flex {
+        justify-content: center;
+    }
+
+    .hero-image-wrapper {
+        padding: 0;
+    }
+
+    .hero-image {
+        max-height: 350px;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+
+    .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .navbar-nav .btn-orange {
+        margin-top: 8px;
+    }
+}
+
+
+/* ==============================
+   Адаптация для смартфонов
+   ============================== */
+
+@media (max-width: 575.98px) {
+    .hero-section {
+        padding: 50px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content .lead {
+        font-size: 16px;
+    }
+
+    .hero-content .btn {
+        width: 100%;
+    }
+
+    .hero-note {
+        line-height: 1.8;
+    }
+
+    .section-padding {
+        padding: 50px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .feedback-card,
+    .contact-card {
+        padding: 22px;
+    }
+
+    .cta-content h2 {
+        font-size: 32px;
+    }
+
+    .footer-separator {
+        margin: 0 4px;
+    }
+}

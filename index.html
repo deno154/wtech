@@ -5,340 +5,458 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="LunchDay — доставка свежих бизнес-ланчей по Москве.">
+    <meta name="description"
+        content="LunchDay — доставка свежих и вкусных бизнес-ланчей по Москве. Соберите свой обед онлайн.">
 
     <title>LunchDay — доставка бизнес-ланчей</title>
 
-    <!-- Подключение Google Fonts -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Подключение общих стилей -->
-    <link rel="stylesheet" href="./css/style.css">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Собственные стили лендинга -->
+    <link rel="stylesheet" href="./css/landing.css">
 </head>
 
 <body>
 
-    <!-- Шапка сайта -->
-    <header class="header">
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
 
-        <div class="container header-container">
-
-            <a href="index.html" class="logo">
+            <a class="navbar-brand logo" href="index.html">
                 LunchDay<span>.</span>
             </a>
 
-            <nav class="navigation" aria-label="Главная навигация">
-                <ul class="navigation-list">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                aria-controls="mainNavigation" aria-expanded="false" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
 
-                    <li>
-                        <a href="index.html" id="active">Главная</a>
+            <div class="collapse navbar-collapse" id="mainNavigation">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
                     </li>
 
-                    <li>
-                        <a href="#about">О компании</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О компании</a>
                     </li>
 
-                    <li>
-                        <a href="#advantages">Преимущества</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#advantages">Преимущества</a>
                     </li>
 
-                    <li>
-                        <a href="#popular">Популярные блюда</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">Контакты</a>
                     </li>
 
-                    <li>
-                        <a href="lunch.html">Собрать ланч</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="checkout.html">Оформить заказ</a>
                     </li>
 
-                    <li>
-                        <a href="checkout.html">Оформить заказ</a>
+                    <li class="nav-item">
+                        <a class="nav-link" href="orders.html">Заказы</a>
                     </li>
 
-                    <li>
-                        <a href="orders.html">Заказы</a>
-                    </li>
-
-                    <li>
-                        <a href="#contacts">Контакты</a>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-orange" href="lunch.html">Собрать ланч</a>
                     </li>
 
                 </ul>
-            </nav>
-
-        </div>
-
-        <div class="header-content container">
-
-            <div class="header-text">
-
-                <p class="header-label">
-                    Вкусные обеды каждый день
-                </p>
-
-                <h1>
-                    Бизнес-ланчи с доставкой по Москве
-                </h1>
-
-                <p>
-                    Свежие блюда, сбалансированное меню и быстрая
-                    доставка прямо к вашему рабочему месту.
-                </p>
-
-                <a href="lunch.html" class="button">
-                    Собрать ланч
-                </a>
-
             </div>
 
         </div>
+    </nav>
 
-    </header>
 
-    <!-- Основное содержимое -->
-    <main class="container home-main">
+    <main>
 
-        <!-- Информация о компании -->
-        <section class="section about-section" id="about">
+        <!-- Главный экран -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <div class="row align-items-center g-5">
 
-            <div class="about-text">
+                    <div class="col-lg-6">
+                        <div class="hero-content">
 
-                <p class="section-label">
-                    Немного о нас
-                </p>
+                            <span class="section-label">Вкусные обеды каждый день</span>
 
-                <h2>
-                    Обеды, которые делают день лучше
-                </h2>
+                            <h1 class="display-4 fw-bold mt-3">
+                                Ваш идеальный обед уже рядом
+                            </h1>
 
-                <p>
-                    LunchDay — это сервис доставки вкусных и полезных
-                    бизнес-ланчей для жителей и работников Москвы.
-                    Мы готовим из свежих продуктов и каждый день предлагаем
-                    разнообразные блюда на любой вкус.
-                </p>
+                            <p class="lead mt-4">
+                                LunchDay — доставка свежих бизнес-ланчей по Москве.
+                                Выбирайте любимые блюда, собирайте свой обед и
+                                получайте его прямо в офис.
+                            </p>
 
-                <p>
-                    Наша цель — сделать ваши рабочие обеды удобными,
-                    сытными и доступными. Вам больше не нужно тратить
-                    время на поиски кафе: мы привезём полноценный обед
-                    прямо в офис.
-                </p>
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+                                <a href="lunch.html" class="btn btn-orange btn-lg">
+                                    Собрать ланч
+                                </a>
 
+                                <a href="#about" class="btn btn-outline-dark btn-lg">
+                                    Узнать о нас
+                                </a>
+                            </div>
+
+                            <div class="hero-note mt-4">
+                                <span>🥗</span>
+                                Свежие продукты · Разнообразное меню · Удобная доставка
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="hero-image-wrapper">
+                            <img src="./images/lunch-illustration.svg" class="img-fluid hero-image"
+                                alt="Вкусный бизнес-ланч с курицей, рисом и овощами">
+                        </div>
+                    </div>
+
+                </div>
             </div>
-
-            <div class="about-image">
-
-                <img src="./images/lunch-illustration.svg" alt="Бизнес-ланч с курицей, рисом и овощами" width="800"
-                    height="620">
-
-            </div>
-
         </section>
 
-        <!-- Преимущества компании -->
-        <section class="section advantages-section" id="advantages">
 
-            <p class="section-label">
-                Почему выбирают нас
-            </p>
+        <!-- О компании -->
+        <section class="section-padding" id="about">
+            <div class="container">
 
-            <h2>Наши преимущества</h2>
+                <div class="row justify-content-center text-center">
+                    <div class="col-lg-8">
 
-            <ul class="advantages-grid">
+                        <span class="section-label">Немного о нас</span>
 
-                <li class="advantage-card">
+                        <h2 class="section-title mt-2">
+                            Обеды, которые делают день лучше
+                        </h2>
 
-                    <div class="advantage-icon">🥗</div>
+                        <p class="section-text mt-3">
+                            LunchDay — сервис доставки вкусных и полезных
+                            бизнес-ланчей для жителей и работников Москвы.
+                            Мы готовим из свежих продуктов и каждый день
+                            предлагаем разнообразные блюда на любой вкус.
+                        </p>
 
-                    <h3>Свежие продукты</h3>
+                        <p class="section-text">
+                            Наша цель — сделать ваши рабочие обеды удобными,
+                            сытными и доступными. Вам больше не нужно тратить
+                            время на поиски кафе: мы привезём полноценный обед
+                            прямо к вам.
+                        </p>
 
-                    <p>
-                        Используем качественные продукты
-                        и готовим блюда перед доставкой.
-                    </p>
+                    </div>
+                </div>
 
-                </li>
-
-                <li class="advantage-card">
-
-                    <div class="advantage-icon">🚀</div>
-
-                    <h3>Быстрая доставка</h3>
-
-                    <p>
-                        Доставляем обеды по Москве,
-                        чтобы вы вовремя могли поесть.
-                    </p>
-
-                </li>
-
-                <li class="advantage-card">
-
-                    <div class="advantage-icon">💰</div>
-
-                    <h3>Доступные цены</h3>
-
-                    <p>
-                        Предлагаем полноценные бизнес-ланчи
-                        по разумной стоимости.
-                    </p>
-
-                </li>
-
-                <li class="advantage-card">
-
-                    <div class="advantage-icon">🍱</div>
-
-                    <h3>Разнообразное меню</h3>
-
-                    <p>
-                        Выбирайте разные блюда и сочетайте
-                        их по своему вкусу.
-                    </p>
-
-                </li>
-
-            </ul>
-
+            </div>
         </section>
+
+
+        <!-- Преимущества -->
+        <section class="advantages-section section-padding" id="advantages">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <span class="section-label">Почему выбирают нас</span>
+                    <h2 class="section-title mt-2">Наши преимущества</h2>
+                    <p class="section-text">
+                        Всё необходимое для вкусного и удобного обеда.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="advantage-card h-100 text-center">
+                            <div class="advantage-icon">🥗</div>
+                            <h3>Свежие продукты</h3>
+                            <p>
+                                Используем качественные продукты
+                                и готовим блюда перед доставкой.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="advantage-card h-100 text-center">
+                            <div class="advantage-icon">🚀</div>
+                            <h3>Быстрая доставка</h3>
+                            <p>
+                                Привозим обеды по Москве,
+                                чтобы вы могли вовремя поесть.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="advantage-card h-100 text-center">
+                            <div class="advantage-icon">💰</div>
+                            <h3>Доступные цены</h3>
+                            <p>
+                                Предлагаем полноценные бизнес-ланчи
+                                по разумной стоимости.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="advantage-card h-100 text-center">
+                            <div class="advantage-icon">🍱</div>
+                            <h3>Разнообразное меню</h3>
+                            <p>
+                                Выбирайте разные блюда и сочетайте
+                                их по своему вкусу.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
 
         <!-- Популярные блюда -->
-        <section class="section popular-section" id="popular">
+        <section class="section-padding">
+            <div class="container">
 
-            <p class="section-label">
-                Попробуйте наше меню
-            </p>
+                <div class="text-center mb-4">
+                    <span class="section-label">Попробуйте наше меню</span>
+                    <h2 class="section-title mt-2">Популярные блюда</h2>
+                    <p class="section-text">
+                        Несколько вариантов для вашего обеда.
+                    </p>
+                </div>
 
-            <h2>Популярные блюда</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle popular-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">№</th>
+                                <th scope="col">Название блюда</th>
+                                <th scope="col">Состав</th>
+                                <th scope="col">Вес</th>
+                                <th scope="col">Цена</th>
+                            </tr>
+                        </thead>
 
-            <p class="section-description">
-                Подборка блюд, которые особенно нравятся нашим клиентам.
-            </p>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Курица с рисом</td>
+                                <td>Куриное филе, рис, овощи</td>
+                                <td>350 г</td>
+                                <td>320 ₽</td>
+                            </tr>
 
-            <div class="table-wrapper">
+                            <tr>
+                                <td>2</td>
+                                <td>Паста Карбонара</td>
+                                <td>Паста, бекон, сливочный соус</td>
+                                <td>300 г</td>
+                                <td>350 ₽</td>
+                            </tr>
 
-                <table>
+                            <tr>
+                                <td>3</td>
+                                <td>Овощной салат</td>
+                                <td>Томаты, огурцы, зелень, сыр</td>
+                                <td>200 г</td>
+                                <td>220 ₽</td>
+                            </tr>
 
-                    <caption>
-                        Наши популярные блюда и цены
-                    </caption>
-
-                    <thead>
-
-                        <tr>
-                            <th scope="col">№</th>
-                            <th scope="col">Название блюда</th>
-                            <th scope="col">Состав</th>
-                            <th scope="col">Вес</th>
-                            <th scope="col">Цена</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>1</td>
-                            <td>Курица с рисом</td>
-                            <td>Куриное филе, рис, овощи</td>
-                            <td>350 г</td>
-                            <td>320 ₽</td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>Паста Карбонара</td>
-                            <td>Паста, бекон, сливочный соус</td>
-                            <td>300 г</td>
-                            <td>350 ₽</td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>Овощной салат</td>
-                            <td>Томаты, огурцы, зелень, сыр</td>
-                            <td>200 г</td>
-                            <td>220 ₽</td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td>Котлета с пюре</td>
-                            <td>Куриная котлета, картофельное пюре</td>
-                            <td>350 г</td>
-                            <td>310 ₽</td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td>Суп с фрикадельками</td>
-                            <td>Овощной бульон, фрикадельки, зелень</td>
-                            <td>300 г</td>
-                            <td>250 ₽</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
+                            <tr>
+                                <td>4</td>
+                                <td>Котлета с пюре</td>
+                                <td>Куриная котлета, картофельное пюре</td>
+                                <td>350 г</td>
+                                <td>310 ₽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
             </div>
+        </section>
 
+
+        <!-- Призыв к действию -->
+        <section class="cta-section section-padding">
+            <div class="container">
+
+                <div class="cta-content text-center">
+                    <span class="section-label">Время вкусно пообедать</span>
+
+                    <h2 class="display-5 fw-bold mt-3">
+                        Соберите свой идеальный ланч!
+                    </h2>
+
+                    <p class="lead mt-3">
+                        Выберите суп, главное блюдо, салат, напиток
+                        и десерт — мы доставим ваш обед.
+                    </p>
+
+                    <a href="lunch.html" class="btn btn-orange btn-lg mt-3">
+                        Перейти к меню
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Обратная связь и контакты -->
+        <section class="section-padding" id="contacts">
+            <div class="container">
+
+                <div class="text-center mb-5">
+                    <span class="section-label">Свяжитесь с нами</span>
+                    <h2 class="section-title mt-2">Остались вопросы?</h2>
+                    <p class="section-text">
+                        Напишите нам — мы постараемся ответить как можно скорее.
+                    </p>
+                </div>
+
+                <div class="row g-5">
+
+                    <!-- Форма обратной связи -->
+                    <div class="col-lg-7">
+                        <div class="feedback-card">
+
+                            <h3 class="mb-4">Форма обратной связи</h3>
+
+                            <form action="https://httpbin.org/post" method="POST">
+
+                                <div class="mb-3">
+                                    <label for="feedback-name" class="form-label">
+                                        Ваше имя
+                                    </label>
+                                    <input type="text" class="form-control" id="feedback-name" name="name"
+                                        placeholder="Введите имя" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="feedback-email" class="form-label">
+                                        Электронная почта
+                                    </label>
+                                    <input type="email" class="form-control" id="feedback-email" name="email"
+                                        placeholder="example@mail.com" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="feedback-message" class="form-label">
+                                        Ваше сообщение
+                                    </label>
+                                    <textarea class="form-control" id="feedback-message" name="message" rows="5"
+                                        placeholder="Напишите ваш вопрос..." required></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-orange">
+                                    Отправить сообщение
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Контактная информация -->
+                    <div class="col-lg-5">
+                        <div class="contact-card h-100">
+
+                            <h3 class="mb-4">Наши контакты</h3>
+
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <div>
+                                    <h4>Телефон</h4>
+                                    <a href="tel:+74950000000">
+                                        +7 (495) 000-00-00
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <span class="contact-icon">✉️</span>
+                                <div>
+                                    <h4>Электронная почта</h4>
+                                    <a href="mailto:hello@example.com">
+                                        hello@example.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <div>
+                                    <h4>Адрес</h4>
+                                    <p>Москва, Россия</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-hours mt-4">
+                                <h4>Время работы</h4>
+                                <p class="mb-1">Ежедневно</p>
+                                <p>С 7:00 до 23:00</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <!-- Подвал сайта -->
-    <footer class="footer" id="contacts">
 
-        <div class="container footer-container">
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
 
-            <div class="footer-info">
+            <div class="row align-items-center gy-3">
 
-                <a href="index.html" class="footer-logo">
-                    LunchDay<span>.</span>
-                </a>
+                <div class="col-md-6 text-center text-md-start">
+                    <a href="index.html" class="footer-logo">
+                        LunchDay<span>.</span>
+                    </a>
+                    <p class="footer-description mb-0">
+                        Доставка вкусных бизнес-ланчей по Москве.
+                    </p>
+                </div>
 
-                <p>
-                    Доставка вкусных бизнес-ланчей
-                    по Москве каждый день.
-                </p>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="lunch.html" class="footer-link">Собрать ланч</a>
+                    <span class="footer-separator">|</span>
+                    <a href="checkout.html" class="footer-link">Оформить заказ</a>
+                    <span class="footer-separator">|</span>
+                    <a href="orders.html" class="footer-link">Заказы</a>
+                </div>
 
             </div>
 
-            <div class="footer-contacts">
+            <hr class="footer-divider">
 
-                <h2>Контакты</h2>
-
-                <p>
-                    Телефон:
-                    <a href="tel:+74950000000">
-                        +7 (495) 000-00-00
-                    </a>
-                </p>
-
-                <p>
-                    Электронная почта:
-                    <a href="mailto:hello@example.com">
-                        hello@example.com
-                    </a>
-                </p>
-
-                <p>Москва, Россия</p>
-
-            </div>
+            <p class="footer-copy text-center mb-0">
+                © 2026 LunchDay. Все права защищены.
+            </p>
 
         </div>
-
-        <div class="footer-bottom">
-
-            <p>© 2026 LunchDay. Все права защищены.</p>
-
-        </div>
-
     </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 
